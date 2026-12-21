@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30211f">
+  <meta name="description" content="Bookspace — книжковий простір із каталогом, рекомендаціями та особистим читацьким щоденником.">
+  <title>Bookspace — книжковий простір</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Prata&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Перейти до каталогу</a>
+  <header class="site-header" id="top">
+    <div class="header-inner wrap">
+      <a class="brand" href="#home" aria-label="Bookspace, на головну">
+        <svg viewBox="0 0 40 36" fill="none" aria-hidden="true"><path d="M20 9C15 5 8 4 3 5v22c7-1 12 1 17 5 5-4 10-6 17-5V5c-5-1-12 0-17 4Z"/><path d="M20 9v23M7 10c4 0 8 1 11 4M33 10c-4 0-8 1-11 4M7 16c4 0 8 1 11 4M33 16c-4 0-8 1-11 4"/></svg>
+        <span>BOOKSPACE</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Відкрити меню"><span></span><span></span><span></span></button>
+      <nav id="navigation" aria-label="Основна навігація">
+        <a href="#catalog">Каталог</a>
+        <a href="#authors">Автори</a>
+        <a href="#recommendations">Добірки</a>
+        <a href="#journal">Щоденник</a>
+        <a class="nav-library" href="#library"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg> Моя бібліотека <span id="nav-count" class="count" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> КНИЖКОВИЙ ПРОСТІР</div>
+          <h1>Знайди свою<br><em>наступну історію.</em></h1>
+          <p>Відкривай нові книжки, збирай улюблені та зберігай враження у власному читацькому просторі.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#catalog">Переглянути каталог <span aria-hidden="true">↗</span></a>
+            <button class="text-button" id="random-book"><span class="shuffle-icon" aria-hidden="true">⤨</span> Випадкова книжка</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="arch-outline"></div>
+          <div class="arch"><img src="./assets/library.jpg" alt="Історична бібліотека з дерев’яними книжковими полицями"></div>
+          <div class="art-star" aria-hidden="true">✳</div>
+          <button class="daily-card" id="daily-card" aria-label="Відкрити книжку дня"></button>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span>Література · Автори · Читання</span><a href="#catalog">Гортайте далі <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="catalog light-section" id="catalog">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="kicker"><span></span> 01 / КАТАЛОГ</div><h2>Книжкова полиця</h2></div>
+          <p>Історії для різних настроїв.<br>Знайди ту, що відгукнеться.</p>
+        </div>
+        <div class="catalog-tools">
+          <div class="filters" id="filters" aria-label="Фільтр за жанром"></div>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="Назва або автор" aria-label="Пошук за назвою або автором"></label>
+        </div>
+        <div class="book-grid" id="book-grid"></div>
+        <p class="empty" id="catalog-empty" hidden>За цим запитом книжок не знайдено. Спробуйте інший жанр або назву.</p>
+      </div>
+    </section>
+    <section class="recommendations" id="recommendations">
+      <div class="wrap">
+        <div class="kicker"><span></span> 02 / РЕКОМЕНДАЦІЇ</div>
+        <h2>Читай за настроєм</h2>
+        <p class="section-intro">Обери настрій і відкрий невелику добірку книжок.</p>
+        <div class="moods" id="moods"></div>
+        <div class="mood-results" id="mood-results" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="authors light-section" id="authors">
+      <div class="wrap">
+        <div class="kicker"><span></span> 03 / АВТОРИ</div>
+        <h2>Люди за історіями</h2>
+        <p class="section-intro">Познайомся з письменниками, чиї твори є на полиці.</p>
+        <div class="author-grid" id="author-grid"></div>
+      </div>
+    </section>
+    <section class="personal" id="library">
+      <div class="wrap">
+        <div class="kicker"><span></span> 04 / ОСОБИСТИЙ ПРОСТІР</div>
+        <h2>Моя бібліотека</h2>
+        <p class="section-intro">Твої книжки, читацька мета й прогрес зберігаються в цьому браузері.</p>
+        <div class="library-layout">
+          <div class="library-panel">
+            <div class="tabs" id="library-tabs" aria-label="Статус книжок"></div>
+            <div id="library-list"></div>
+          </div>
+          <aside class="goal-panel">
+            <div class="goal-label">ЧИТАЦЬКА МЕТА</div>
+            <h3>Мій прогрес</h3>
+            <div class="goal-number" id="goal-number"></div>
+            <div class="progress-track"><div id="goal-progress"></div></div>
+            <form id="goal-form"><label for="goal-input">Мета, книжок</label><div class="inline-form"><input id="goal-input" type="number" min="1" max="999" required><button class="small-button" type="submit">Зберегти</button></div></form>
+          </aside>
+        </div>
+        <div class="collections-panel"><h3>Тематичні списки</h3><form id="collection-form" class="inline-form"><label for="collection-name" class="sr-only">Назва списку</label><input id="collection-name" maxlength="60" required placeholder="Назва нового списку"><button class="small-button" type="submit">Створити</button></form><div id="collection-list"></div></div>
+      </div>
+    </section>
+    <section class="journal light-section" id="journal">
+      <div class="wrap">
+        <div class="kicker"><span></span> 05 / ЩОДЕННИК</div>
+        <h2>Читацькі нотатки</h2>
+        <p class="section-intro">Збережи цитату, номер сторінки або власні враження.</p>
+        <div class="journal-layout">
+          <form id="journal-form" class="journal-form">
+            <label for="note-book">Книжка</label><select id="note-book" required></select>
+            <label for="note-page">Сторінка <span>(необов’язково)</span></label><input id="note-page" type="number" min="1" max="99999" placeholder="Наприклад, 42">
+            <label for="note-type">Тип запису</label><select id="note-type"><option value="Враження">Враження</option><option value="Цитата">Цитата</option><option value="Закладка">Закладка</option></select>
+            <label for="note-text">Текст запису</label><textarea id="note-text" rows="4" maxlength="2000" required placeholder="Що хочеться запам’ятати?"></textarea>
+            <button class="button dark-button" type="submit">Зберегти запис <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="notes" id="notes" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <img src="./assets/reading.jpg" alt="Розгорнута книжка" loading="lazy">
+        <div><div class="kicker"><span></span> 06 / ПРО САЙТ</div><h2>Про Bookspace</h2><p>Bookspace — книжковий простір для школярів, студентів і всіх, хто любить літературу. Тут можна знайти нову історію, познайомитися з авторами та вести власний читацький щоденник.</p><p class="credit">Проєкт за презентацією Соломії Приходько, 10-Е. Оцінки книжок у каталозі демонстраційні.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#home">BOOKSPACE</a><span>Книжковий простір</span><a href="#top">Нагору ↑</a></div></footer>
+  <dialog id="detail-dialog"><div class="dialog-inner"><button class="close-dialog" aria-label="Закрити">×</button><div id="dialog-content"></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
